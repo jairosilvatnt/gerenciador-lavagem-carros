@@ -1,10 +1,22 @@
-/* Home Page - Replace this page layout, components, content, behavior with what you want and translate to the language of the user */
+import { KPICards } from '@/components/dashboard/KPICards'
+import { RevenueChart } from '@/components/dashboard/RevenueChart'
+import { ActiveQueue } from '@/components/dashboard/ActiveQueue'
+import { NewAppointmentDialog } from '@/components/agendamentos/NewAppointmentDialog'
+
 const Index = () => {
   return (
-    <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-6">
-        This is a example page ready to be rewritten with your own content
-      </h1>
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold tracking-tight">Visão Geral</h2>
+        <NewAppointmentDialog />
+      </div>
+
+      <KPICards />
+
+      <div className="grid grid-cols-1 lg:grid-cols-7 gap-6">
+        <ActiveQueue />
+        <RevenueChart />
+      </div>
     </div>
   )
 }
